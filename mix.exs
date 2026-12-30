@@ -23,7 +23,7 @@ defmodule MetricsCake.MixProject do
     [
       {:telemetry_metrics, "~> 0.6"},
       {:plug, "~> 1.10"},
-      {:plug_cowboy, "~> 2.0"},
+      {:bandit, "~> 1.16"},
       {:jason, "~> 1.3"}
     ]
   end

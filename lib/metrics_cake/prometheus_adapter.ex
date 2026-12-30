@@ -1,7 +1,7 @@
 defmodule MetricsCake.PrometheusAdapter do
   use Plug.Router
 
-  plug Plug.Parsers, parsers: [:urlencoded, :multipart]
+  plug Plug.Parsers, parsers: [:urlencoded]
   plug :match
   plug :dispatch
 
@@ -18,6 +18,6 @@ defmodule MetricsCake.PrometheusAdapter do
     report_callback = Keyword.get(opts, :report_callback, fn -> [] end)
     adapter_port = Keyword.get(opts, :adapter_port, 4001)
     :persistent_term.put(:report_callback, report_callback)
-    Plug.Cowboy.http(__MODULE__, [], port: adapter_port)
+    Bandit.start_link(plug: __MODULE__, port: adapter_port)
   end
 end
